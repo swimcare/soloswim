@@ -96,14 +96,13 @@ Test: footerformulier invullen → in Mailchimp bij Contacts de tag SoloSwim zie
 #### Connected Sites (mcjs)
 
 Optioneel, naast de API-nieuwsbrief. Nodig voor Mailchimp website-features (pop-ups, connected-site status, retargeting).
+Het mcjs-snippet staat in de HTML **`<head>`** (`pages/_document.js`), zoals Mailchimp voorschrijft. De SoloSwim Connected Site-URL is als default meegenomen (publieke script-URL); override via env als die ooit wijzigt.
 
 1. Mailchimp → **Integrations** → **Connected sites** → site voor `soloswim.be` toevoegen/openen
-2. **Install code** → kopieer alleen de URL uit het snippet, bv.  
-   `https://chimpstatic.com/mcjs-connected/js/users/<user-hash>/<site-hash>.js`
-3. Zet in `.env`: `MAILCHIMP_CONNECTED_SITE_URL=https://chimpstatic.com/mcjs-connected/js/users/…/….js`
-4. `docker compose up -d --force-recreate soloswim` (geen image rebuild)
-5. Check: `curl -s https://www.soloswim.be/api/public-config` → `mailchimpConnectedSiteUrl` + `configured.mailchimpConnectedSite: true`  
-   DevTools → Network: request naar `chimpstatic.com/mcjs-connected/…`
+2. **Install code** → kopieer alleen de URL uit het snippet indien je wilt overschrijven
+3. Optioneel in `.env`: `MAILCHIMP_CONNECTED_SITE_URL=https://chimpstatic.com/mcjs-connected/js/users/…/….js` (daarna image rebuild, want `_document` zit in SSG HTML)
+4. Check na deploy: view-source op homepage → `<script id="mcjs">` in `<head>`  
+   DevTools → Network: `chimpstatic.com/mcjs-connected/…`
 
 ### Trustpilot
 
