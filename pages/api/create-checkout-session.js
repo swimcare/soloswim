@@ -96,14 +96,8 @@ export default async (req, res) => {
       },
       success_url: `${process.env.HOST}/bestelling-voltooid`,
       cancel_url: `${process.env.HOST}/bestelling-mislukt`,
-      payment_method_types: [
-        "card",
-        "bancontact",
-        "paypal",
-        "klarna",
-        "link",
-        "ideal",
-      ],
+      // payment_method_types is removed: Stripe Dashboard manages methods
+      // (Settings → Payment methods / dynamic payment methods).
       shipping_options: [
         {
           shipping_rate_data: {
