@@ -45,12 +45,14 @@ async function handler(req, res) {
       subscriptionStatus: result.status,
       outcome: result.outcome,
       alreadyOnList: result.alreadyOnList,
+      tagged: result.tagged !== false,
     });
   } catch (error) {
     console.error("Newsletter subscribe error:", {
       message: error?.message,
       code: error?.code,
       status: error?.status,
+      reason: error?.reason,
       details: error?.details,
     });
 
