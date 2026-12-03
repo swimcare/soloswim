@@ -61,26 +61,23 @@ async function handler(req, res) {
       });
     }
 
-    // Mailchimp rejects reserved/fake domains (example.com, …) and some
-    // compliance-blocked addresses with HTTP 400 — surface that clearly.
+    // Cleaned / permanently deleted / invalid — show the concrete reason.
+    if (error?.code === "MEMBER_REJECTED" && error?.userMessage) {
+      return res.status(400).json({
+        status: "NOT OK",
+        error: error.userMessage,
+        reason: error.reason || null,
+      });
+    }
+
     if (
       error?.code === "MEMBER_ERROR" &&
       (error?.status === 400 || error?.status === 404)
     ) {
-      const detail = String(error?.message || "").toLowerCase();
-      const invalidEmail =
-        detail.includes("email") ||
-        detail.includes("looks fake") ||
-        detail.includes("invalid") ||
-        detail.includes("domain") ||
-        detail.includes("cleaned") ||
-        detail.includes("cannot be");
-
       return res.status(400).json({
         status: "NOT OK",
-        error: invalidEmail
-          ? "Dit e-mailadres kan niet worden ingeschreven. Controleer of het klopt."
-          : "Inschrijving mislukt. Probeer het later opnieuw.",
+        error:
+          "Dit e-mailadres kan niet worden ingeschreven. Controleer of het klopt.",
       });
     }
 
