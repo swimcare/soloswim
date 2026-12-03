@@ -43,6 +43,8 @@ async function handler(req, res) {
     return res.status(200).json({
       status: "OK",
       subscriptionStatus: result.status,
+      outcome: result.outcome,
+      alreadyOnList: result.alreadyOnList,
     });
   } catch (error) {
     console.error("Newsletter subscribe error:", {

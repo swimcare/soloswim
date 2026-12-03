@@ -9,9 +9,25 @@ function NewsletterSignup({ variant = "footer" }) {
   const [website, setWebsite] = useState(""); // honeypot
   const [loading, setLoading] = useState(false);
   const [done, setDone] = useState(false);
+  const [doneMessage, setDoneMessage] = useState("");
   const [error, setError] = useState("");
 
   const isCompact = variant === "footer";
+
+  const messageForOutcome = (outcome) => {
+    switch (outcome) {
+      case "already_subscribed":
+        return "Dit e-mailadres staat al op de mailinglijst.";
+      case "already_pending":
+        return "Je inschrijving wacht nog op bevestiging — check je inbox (en spam).";
+      case "resubscribed":
+        return "Welkom terug! Check je inbox om je inschrijving opnieuw te bevestigen.";
+      case "pending":
+        return "Bedankt! Check je inbox om je inschrijving te bevestigen.";
+      default:
+        return "Bedankt! Je bent ingeschreven op de mailinglijst.";
+    }
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -33,9 +49,10 @@ function NewsletterSignup({ variant = "footer" }) {
 
       ga.event({
         action: "newsletter_signup",
-        params: { source: variant },
+        params: { source: variant, outcome: data.outcome || "subscribed" },
       });
 
+      setDoneMessage(messageForOutcome(data.outcome));
       setDone(true);
       setName("");
       setEmail("");
@@ -60,8 +77,7 @@ function NewsletterSignup({ variant = "footer" }) {
 
       {done ? (
         <p className="text-navy-light1 text-tiny font-semibold">
-          Bedankt! Check je inbox om je inschrijving te bevestigen (als dat
-          gevraagd wordt).
+          {doneMessage}
         </p>
       ) : (
         <form onSubmit={handleSubmit} className="flex flex-col gap-3">
